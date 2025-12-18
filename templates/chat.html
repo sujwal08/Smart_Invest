@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartInvest - Financial Chatbot</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/chat.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">💰</span>
+                    <h1>SmartInvest</h1>
+                </div>
+                <p class="subtitle">Your AI Financial Assistant</p>
+            </div>
+        </header>
+
+        <!-- Suggestion Chips -->
+        <div class="suggestions" id="suggestions">
+            <button class="suggestion-chip" data-query="NEPSE summary">
+                📊 NEPSE Summary
+            </button>
+            <button class="suggestion-chip" data-query="Price of AAPL">
+                💵 Price of AAPL
+            </button>
+            <button class="suggestion-chip" data-query="Compare AAPL vs TSLA">
+                ⚖️ Compare Stocks
+            </button>
+            <button class="suggestion-chip" data-query="help">
+                ❓ Help
+            </button>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome message -->
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <div class="message-text">
+                            <p>👋 <strong>Welcome to SmartInvest!</strong></p>
+                            <p>I'm your AI financial assistant. I can help you with:</p>
+                            <ul>
+                                <li>📈 Stock prices (NEPSE & Global)</li>
+                                <li>⚖️ Compare stocks</li>
+                                <li>📊 Market summaries</li>
+                            </ul>
+                            <p>Try clicking a suggestion above or type your question below! 💡</p>
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator (hidden by default) -->
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-container">
+            <form id="chatForm" class="chat-input-form">
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    class="chat-input" 
+                    placeholder="Ask about stocks, prices, comparisons..."
+                    autocomplete="off"
+                    required
+                />
+                <button type="submit" class="send-button" id="sendButton">
+                    <span class="send-icon">➤</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'js/chat.js' %}"></script>
+</body>
+</html>
